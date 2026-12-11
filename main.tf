@@ -14,12 +14,13 @@ provider "ibm" {
 
 //security group
 resource "ibm_is_vpc" "vnf_vpc" {
-  name           = "vnf-vpc"
+  name           = var.vnf_vpc_name
+  resource_group = var.resource_group
 }
 
 //security group
 resource "ibm_is_security_group" "vnf_security_group" {
-  name           = "vnf-sg"
+  name           = var.vnf_sg_name
   vpc            = ibm_is_vpc.vnf_vpc.id
 }
 
